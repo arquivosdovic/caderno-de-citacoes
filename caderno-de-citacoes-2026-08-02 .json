@@ -1,0 +1,61 @@
+[
+  {
+    "texto": "O homem é do tamanho do seu sonho",
+    "autor": "Fernando Pessoa",
+    "data_registro": "2017-12-01",
+    "titulo": "Mongaguá",
+    "tipo": "filosofica",
+    "como_encontrei": "",
+    "notas": "",
+    "id": "872b0948-0481-44be-b0c7-1100d652e821",
+    "created_at": 1785656620973,
+    "ordem": 1785656620973
+  },
+  {
+    "texto": "Tudo vale a pena quando a alma não é pequena",
+    "autor": "Fernando Pessoa",
+    "data_registro": "2017-12-01",
+    "titulo": "Mongaguá",
+    "tipo": "filosofica",
+    "como_encontrei": "",
+    "notas": "",
+    "id": "cccc7d4b-37e2-4f95-8b05-715abf835819",
+    "created_at": 1785656759390,
+    "ordem": 1785656759390
+  },
+  {
+    "texto": "O valor das coisas não está no tempo que elas duram, mas na intensidade com que acontecem. Por isso, existem momentos inesquecíveis, coisas inexplicáveis e pessoas incomparáveis.",
+    "autor": "Fernando Pessoa",
+    "data_registro": "2017-12-01",
+    "titulo": "Mongaguá",
+    "tipo": "filosofica",
+    "como_encontrei": "",
+    "notas": "Atribuição a Fernando Pessoa ou Maria Júlia Paes de Silva",
+    "id": "90259eb3-5aaf-4d54-8fd1-1b8a33bf776e",
+    "created_at": 1785656930479
+  },
+  {
+    "texto": "Não podemos prever o futuro, mas podemos criá-lo 🌠",
+    "autor": "Peter Drucker",
+    "data_registro": "2017-12-01",
+    "titulo": "Mongaguá",
+    "tipo": "filosofica",
+    "como_encontrei": "",
+    "notas": "",
+    "id": "467687f9-c756-4b0f-97d1-e3faf856135e",
+    "created_at": 1785657070250,
+    "ordem": 1785657070250
+  },
+  {
+    "texto": "Aprender é a única coisa de que a mente nunca se cansa, nunca tem medo e nunca se arrepende",
+    "autor": "Leonardo da Vinci",
+    "data_registro": "2017-12-01",
+    "titulo": "Mongaguá",
+    "tipo": "filosofica",
+    "como_encontrei": "",
+    "notas": "",
+    "id": "5c660f92-bfe3-423a-98b1-2d89a4ddd2f5",
+    "created_at": 1785657138472,
+    "ordem": 1785657138472
+  }
+]

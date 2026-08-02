@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caderno de Citações</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Caveat:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #faf5e8;
+    --paper-edge: #f2ead6;
+    --line-color: rgba(32, 50, 100, 0.16);
+    --margin-color: rgba(178, 60, 55, 0.32);
+    --ink: #1c2c56;
+    --ink-soft: #45527a;
+    --c-filosofica: #0e6b73;
+    --c-poesia: #b0530a;
+    --c-musica: #5a3a90;
+    --c-pessoal: #276b45;
+    --chrome-bg: #f3efe4;
+    --chrome-ink: #1c2c56;
+    --chrome-border: #ded5bd;
+    --card-bg: #fffdf8;
+    --danger: #a33333;
+    --shadow: 0 2px 10px rgba(28, 44, 86, 0.08);
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body{
+    margin: 0;
+    background: var(--chrome-bg);
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  :focus-visible{
+    outline: 2px solid var(--c-filosofica);
+    outline-offset: 2px;
+  }
+
+  .app{
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 0 4rem;
+  }
+
+  header.top{
+    padding: 1.6rem 1.25rem 1.1rem;
+    text-align: center;
+    border-bottom: 1px solid var(--chrome-border);
+    background: var(--chrome-bg);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+
+  .brand{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+  }
+
+  .brand-logo{
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+
+  .brand > div{ text-align: left; }
+
+  header.top h1{
+    font-family: 'Kalam', cursive;
+    font-weight: 700;
+    font-size: 1.9rem;
+    margin: 0 0 0.15rem;
+    color: var(--ink);
+    letter-spacing: 0.2px;
+  }
+
+  header.top p.tagline{
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+
+  .data-actions{
+    margin-top: 0.85rem;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+
+  .data-actions-sep{ margin: 0 0.4rem; }
+
+  .link-btn{
+    background: none;
+    border: none;
+    color: var(--ink-soft);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 0;
+  }
+
+  .link-btn:hover{ color: var(--ink); }
+
+  nav.tabs{
+    display: flex;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+  }
+
+  nav.tabs button{
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.5rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid var(--chrome-border);
+    background: #fff;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+
+  nav.tabs button:hover{ border-color: var(--ink-soft); }
+
+  nav.tabs button.active{
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+
+  main{ padding: 1.25rem 1rem 0; }
+
+  .view{ display: none; }
+  .view.active{ display: block; }
+
+  /* ---- toolbar ---- */
+  .toolbar{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+    margin-bottom: 1.1rem;
+  }
+
+  .toolbar input[type="search"],
+  .toolbar input[type="date"]{
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--chrome-border);
+    background: #fff;
+    color: var(--ink);
+  }
+
+  .toolbar input[type="search"]{ flex: 1 1 220px; min-width: 160px; }
+  .toolbar input[type="date"]{ flex: 0 0 auto; }
+
+  .chip-row{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .chip{
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.32rem 0.7rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--chrome-border);
+    background: #fff;
+    cursor: pointer;
+    color: var(--ink-soft);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .chip .dot{ width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .chip[data-tipo="filosofica"] .dot{ background: var(--c-filosofica); }
+  .chip[data-tipo="poesia"] .dot{ background: var(--c-poesia); }
+  .chip[data-tipo="musica"] .dot{ background: var(--c-musica); }
+  .chip[data-tipo="pessoal"] .dot{ background: var(--c-pessoal); }
+
+  .chip.active{ border-color: var(--ink); background: var(--ink); color: #fff; }
+  .chip.active .dot{ filter: brightness(1.6); }
+
+  .toolbar-secondary{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+  }
+
+  .sort-btn{
+    background: none;
+    border: none;
+    color: var(--ink-soft);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 0;
+  }
+
+  /* ---- notebook page ---- */
+  .notebook{
+    position: relative;
+    background:
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 37px,
+        var(--line-color) 37px,
+        var(--line-color) 38px
+      ),
+      var(--paper);
+    border: 1px solid var(--paper-edge);
+    border-radius: 4px;
+    box-shadow: var(--shadow);
+    padding: 1.4rem 1.4rem 1.4rem 3.4rem;
+    min-height: 300px;
+  }
+
+  .notebook::before{
+    content: "";
+    position: absolute;
+    left: 2.2rem;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--margin-color);
+  }
+
+  .notebook::after{
+    content: "";
+    position: absolute;
+    left: 0.7rem;
+    top: 1.2rem;
+    bottom: 1.2rem;
+    width: 14px;
+    background-image: radial-gradient(circle, var(--chrome-bg) 3.5px, transparent 3.6px);
+    background-size: 14px 46px;
+    background-repeat: repeat-y;
+    box-shadow: 0 0 0 1px var(--paper-edge) inset;
+  }
+
+  .entry-group{ margin-bottom: 1.7rem; }
+
+  .entry-header{
+    font-family: 'Kalam', cursive;
+    color: var(--ink);
+    margin-bottom: 0.35rem;
+    line-height: 1.35;
+  }
+
+  .entry-header .data{
+    font-weight: 700;
+    font-size: 1.02rem;
+    text-transform: lowercase;
+  }
+
+  .entry-header .titulo{
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  .entry-header .titulo::before{ content: "— "; }
+
+  .quote-block{
+    margin: 0 0 0.9rem;
+    cursor: pointer;
+    padding: 0.15rem 0.4rem;
+    border-radius: 6px;
+    transition: background 0.15s;
+  }
+
+  .quote-block:hover{ background: rgba(28, 44, 86, 0.05); }
+
+  .quote-block.has-arrows{ padding-right: 2.1rem; position: relative; }
+
+  .reorder-arrows{
+    position: absolute;
+    top: 0.15rem;
+    right: 0.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .reorder-btn{
+    font-family: 'Inter', sans-serif;
+    font-size: 0.6rem;
+    line-height: 1;
+    width: 18px;
+    height: 16px;
+    padding: 0;
+    border: 1px solid var(--chrome-border);
+    background: #fff;
+    color: var(--ink-soft);
+    border-radius: 3px;
+    cursor: pointer;
+  }
+
+  .reorder-btn:hover:not(:disabled){ border-color: var(--ink); color: var(--ink); }
+  .reorder-btn:disabled{ opacity: 0.3; cursor: default; }
+
+  .quote-block .texto{
+    font-family: 'Caveat', cursive;
+    font-size: 1.55rem;
+    line-height: 1.25;
+    margin: 0;
+  }
+
+  .quote-block .texto.tipo-filosofica{ color: var(--c-filosofica); }
+  .quote-block .texto.tipo-poesia{ color: var(--c-poesia); }
+  .quote-block .texto.tipo-musica{ color: var(--c-musica); }
+  .quote-block .texto.tipo-pessoal{ color: var(--c-pessoal); }
+
+  .quote-block .autor{
+    font-family: 'Kalam', cursive;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    margin: 0.1rem 0 0;
+  }
+
+  .quote-block .autor::before{ content: "— "; }
+
+  .empty-state{
+    font-family: 'Kalam', cursive;
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--ink-soft);
+  }
+
+  .empty-state button{
+    margin-top: 1rem;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* ---- sortear ---- */
+  .sortear-wrap{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem 0 2rem;
+  }
+
+  .sortear-card{
+    width: 100%;
+    max-width: 520px;
+    position: relative;
+    background:
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 37px,
+        var(--line-color) 37px,
+        var(--line-color) 38px
+      ),
+      var(--paper);
+    border: 1px solid var(--paper-edge);
+    border-radius: 4px;
+    box-shadow: var(--shadow);
+    padding: 2.2rem 1.6rem 2.2rem 3.4rem;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+  }
+
+  .sortear-card::before{
+    content: "";
+    position: absolute;
+    left: 2.2rem;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--margin-color);
+  }
+
+  .sortear-card .entry-header{ margin-bottom: 0.8rem; }
+  .sortear-card .texto{ font-family: 'Caveat', cursive; font-size: 1.85rem; line-height: 1.3; margin: 0 0 0.5rem; }
+  .sortear-card .autor{ font-family: 'Kalam', cursive; font-size: 1.05rem; color: var(--ink-soft); }
+  .sortear-card .autor::before{ content: "— "; }
+
+  .sortear-placeholder{
+    font-family: 'Kalam', cursive;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+
+  button.primary{
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.7rem 1.4rem;
+    border-radius: 999px;
+    border: none;
+    background: var(--ink);
+    color: #fff;
+    cursor: pointer;
+    margin-top: 1.4rem;
+  }
+
+  button.primary:hover{ background: #0f1c40; }
+
+  .sortear-meta{
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    margin-top: 0.6rem;
+  }
+
+  /* ---- form ---- */
+  form.quote-form{
+    background: var(--card-bg);
+    border: 1px solid var(--chrome-border);
+    border-radius: 12px;
+    padding: 1.4rem;
+    box-shadow: var(--shadow);
+  }
+
+  .field{ margin-bottom: 1rem; }
+
+  .field label{
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    margin-bottom: 0.3rem;
+  }
+
+  .field-hint{
+    margin: 0.3rem 0 0;
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  .field-row{
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+  }
+
+  .field-row .field{ flex: 1 1 200px; }
+
+  input[type="text"], input[type="date"], textarea, select{
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.92rem;
+    padding: 0.6rem 0.7rem;
+    border-radius: 8px;
+    border: 1px solid var(--chrome-border);
+    background: #fff;
+    color: var(--ink);
+  }
+
+  textarea{ resize: vertical; min-height: 70px; font-family: 'Caveat', cursive; font-size: 1.2rem; }
+
+  .tipo-picker{ display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+  .tipo-option{
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 0.55rem 0.4rem;
+    border-radius: 8px;
+    border: 2px solid var(--chrome-border);
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    user-select: none;
+  }
+
+  .tipo-option input{ display: none; }
+
+  .tipo-option[data-tipo="filosofica"].selected{ border-color: var(--c-filosofica); color: var(--c-filosofica); background: #0e6b7312; }
+  .tipo-option[data-tipo="poesia"].selected{ border-color: var(--c-poesia); color: var(--c-poesia); background: #b0530a12; }
+  .tipo-option[data-tipo="musica"].selected{ border-color: var(--c-musica); color: var(--c-musica); background: #5a3a9012; }
+  .tipo-option[data-tipo="pessoal"].selected{ border-color: var(--c-pessoal); color: var(--c-pessoal); background: #276b4512; }
+
+  .form-actions{ display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 1.2rem; }
+
+  button.secondary{
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid var(--chrome-border);
+    background: #fff;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+
+  button.danger{
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--danger);
+    background: #fff;
+    color: var(--danger);
+    cursor: pointer;
+  }
+
+  /* ---- modal ---- */
+  .modal-overlay{
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: rgba(20, 24, 40, 0.45);
+    align-items: flex-start;
+    justify-content: center;
+    padding: 2rem 1rem;
+    z-index: 20;
+  }
+
+  .modal-overlay.open{ display: flex; }
+
+  .modal-box{
+    background: var(--card-bg);
+    border-radius: 12px;
+    max-width: 560px;
+    width: 100%;
+    padding: 1.4rem;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+  }
+
+  .modal-box h2{
+    font-family: 'Kalam', cursive;
+    margin: 0 0 1rem;
+    font-size: 1.2rem;
+  }
+
+  .count-note{
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    margin-top: 0.2rem;
+  }
+
+  @media (max-width: 520px){
+    .notebook, .sortear-card{ padding-left: 2.8rem; }
+    .notebook::after{ display: none; }
+    .quote-block .texto{ font-size: 1.35rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app" id="app" style="position:relative;">
+
+  <header class="top">
+    <div class="brand">
+      <img src="logo.svg" alt="" class="brand-logo" width="40" height="40">
+      <div>
+        <h1>Caderno de citações</h1>
+        <p class="tagline">Frases que encontrei pelo caminho, desde 2017</p>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button data-view="caderno" class="active">Caderno</button>
+      <button data-view="sortear">Sortear</button>
+      <button data-view="nova">Nova citação</button>
+    </nav>
+    <div class="data-actions">
+      <button class="link-btn" id="btn-export">Exportar citações</button>
+      <span class="data-actions-sep">·</span>
+      <button class="link-btn" id="btn-import-trigger">Importar citações</button>
+      <input type="file" id="input-import" accept="application/json" hidden>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="view active" id="view-caderno">
+      <div class="toolbar">
+        <input type="search" id="search-input" placeholder="Buscar por autor, texto, título ou notas...">
+        <input type="date" id="search-date" title="Buscar por data de registro">
+      </div>
+      <div class="chip-row" id="tipo-chips"></div>
+      <div class="toolbar-secondary">
+        <span id="result-count"></span>
+        <button class="sort-btn" id="toggle-order">ordem: mais antigas primeiro</button>
+      </div>
+      <div class="notebook" id="notebook-content"></div>
+    </section>
+
+    <section class="view" id="view-sortear">
+      <div class="sortear-wrap">
+        <div class="sortear-card" id="sortear-card">
+          <p class="sortear-placeholder">Clique em "sortear" para tirar uma citação ao acaso do caderno.</p>
+        </div>
+        <button class="primary" id="btn-sortear">Sortear</button>
+        <p class="sortear-meta" id="sortear-meta"></p>
+      </div>
+    </section>
+
+    <section class="view" id="view-nova">
+      <form class="quote-form" id="quote-form">
+        <div class="field">
+          <label for="f-texto">Citação</label>
+          <textarea id="f-texto" required placeholder="O que a citação diz..."></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="f-autor">Autor</label>
+            <input type="text" id="f-autor" placeholder="Quem disse (opcional)">
+          </div>
+          <div class="field">
+            <label for="f-data">Data de registro</label>
+            <input type="date" id="f-data" required>
+          </div>
+        </div>
+        <div class="field">
+          <label>Tipo de fonte</label>
+          <div class="tipo-picker" id="tipo-picker">
+            <label class="tipo-option" data-tipo="filosofica"><input type="radio" name="tipo" value="filosofica">Filosófica</label>
+            <label class="tipo-option" data-tipo="poesia"><input type="radio" name="tipo" value="poesia">Poesia</label>
+            <label class="tipo-option" data-tipo="musica"><input type="radio" name="tipo" value="musica">Música</label>
+            <label class="tipo-option" data-tipo="pessoal"><input type="radio" name="tipo" value="pessoal">Pessoal</label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-titulo">Título do dia (lugar ou "lugar psicológico")</label>
+          <input type="text" id="f-titulo" list="titulos-usados" placeholder="Ex: quarto às 3h, ou o nome de um lugar">
+          <datalist id="titulos-usados"></datalist>
+          <p class="field-hint">Se já existe um título para essa data, ele é reaproveitado automaticamente — pode trocar se quiser.</p>
+        </div>
+        <div class="field">
+          <label for="f-como">Como encontrei</label>
+          <input type="text" id="f-como" placeholder="Ex: lendo um livro, ouvindo uma música...">
+        </div>
+        <div class="field">
+          <label for="f-notas">Notas</label>
+          <textarea id="f-notas" placeholder="Alguma nota extra (opcional)" style="font-family:'Inter',sans-serif; font-size:0.9rem;"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="secondary" id="form-cancel" style="display:none;">Cancelar edição</button>
+          <button type="submit" class="primary" id="form-submit" style="margin-top:0;">Guardar citação</button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-box">
+      <h2 id="modal-header"></h2>
+      <div id="modal-body" style="font-family:'Caveat',cursive; font-size:1.3rem; line-height:1.3; margin-bottom:0.4rem;"></div>
+      <div id="modal-author" style="font-family:'Kalam',cursive; color:var(--ink-soft); margin-bottom:0.8rem;"></div>
+      <div id="modal-meta" style="font-size:0.85rem; color:var(--ink-soft); font-family:'Inter',sans-serif;"></div>
+      <div class="form-actions">
+        <button class="danger" id="modal-delete">Excluir</button>
+        <button class="secondary" id="modal-edit">Editar</button>
+        <button class="secondary" id="modal-close">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var TIPOS = {
+    filosofica: { label: "Filosófica" },
+    poesia: { label: "Poesia" },
+    musica: { label: "Música" },
+    pessoal: { label: "Pessoal" }
+  };
+
+  var state = {
+    quotes: [],
+    activeTipos: new Set(),
+    searchText: "",
+    searchDate: "",
+    order: "asc",
+    editingId: null,
+    sortearPool: [],
+    lastSortearId: null,
+    loaded: false
+  };
+
+  function uid(){
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return "q-" + Date.now() + "-" + Math.random().toString(16).slice(2);
+  }
+
+  function todayStr(){
+    var d = new Date();
+    var y = d.getFullYear();
+    var m = String(d.getMonth()+1).padStart(2,"0");
+    var day = String(d.getDate()).padStart(2,"0");
+    return y+"-"+m+"-"+day;
+  }
+
+  function formatDate(dateStr){
+    if(!dateStr) return "";
+    var parts = dateStr.split("-").map(Number);
+    var dt = new Date(parts[0], parts[1]-1, parts[2]);
+    return dt.toLocaleDateString("pt-BR", { day:"numeric", month:"long", year:"numeric" });
+  }
+
+  function escapeHtml(str){
+    if(!str) return "";
+    return str.replace(/[&<>"']/g, function(c){
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+    });
+  }
+
+  var STORAGE_KEY = "caderno-citacoes:v1";
+
+  async function loadQuotes(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if(raw) return JSON.parse(raw);
+      return [];
+    }catch(e){
+      console.error("Falha ao carregar", e);
+      return [];
+    }
+  }
+
+  async function saveQuotes(){
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.quotes));
+    }catch(e){
+      console.error("Falha ao salvar", e);
+      alert("Não foi possível salvar as citações neste navegador. Verifique se o armazenamento local não está desativado ou cheio.");
+    }
+  }
+
+  /* ---------- exportar / importar ---------- */
+  function exportQuotes(){
+    if(state.quotes.length === 0){
+      alert("Ainda não há citações para exportar.");
+      return;
+    }
+    var blob = new Blob([JSON.stringify(state.quotes, null, 2)], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    var stamp = todayStr();
+    a.href = url;
+    a.download = "caderno-de-citacoes-" + stamp + ".json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function importQuotes(file){
+    var reader = new FileReader();
+    reader.onload = async function(){
+      var incoming;
+      try{
+        incoming = JSON.parse(reader.result);
+        if(!Array.isArray(incoming)) throw new Error("formato inválido");
+      }catch(e){
+        alert("Esse arquivo não parece um export válido do Caderno de citações (esperado um JSON com uma lista de citações).");
+        return;
+      }
+
+      var existingIds = {};
+      state.quotes.forEach(function(q){ existingIds[q.id] = true; });
+
+      var added = 0, updated = 0, skippedInvalid = 0;
+      incoming.forEach(function(item){
+        if(!item || typeof item.texto !== "string" || !item.texto.trim()){
+          skippedInvalid++;
+          return;
+        }
+        var clean = {
+          id: (typeof item.id === "string" && item.id) ? item.id : uid(),
+          texto: item.texto,
+          autor: item.autor || "",
+          data_registro: item.data_registro || todayStr(),
+          titulo: item.titulo || "",
+          tipo: TIPOS[item.tipo] ? item.tipo : "pessoal",
+          como_encontrei: item.como_encontrei || "",
+          notas: item.notas || "",
+          created_at: item.created_at || Date.now(),
+          ordem: (typeof item.ordem === "number") ? item.ordem : (item.created_at || Date.now())
+        };
+        if(existingIds[clean.id]){
+          var idx = state.quotes.findIndex(function(q){ return q.id === clean.id; });
+          state.quotes[idx] = clean;
+          updated++;
+        } else {
+          state.quotes.push(clean);
+          existingIds[clean.id] = true;
+          added++;
+        }
+      });
+
+      await saveQuotes();
+      renderChips();
+      renderCaderno();
+
+      var msg = added + " citaç" + (added === 1 ? "ão adicionada" : "ões adicionadas");
+      if(updated) msg += ", " + updated + " atualizada" + (updated === 1 ? "" : "s");
+      if(skippedInvalid) msg += ", " + skippedInvalid + " ignorada" + (skippedInvalid === 1 ? "" : "s") + " por formato inválido";
+      msg += ".";
+      alert(msg);
+    };
+    reader.onerror = function(){
+      alert("Não foi possível ler esse arquivo.");
+    };
+    reader.readAsText(file);
+  }
+
+  /* ---------- toolbar / chips ---------- */
+  function renderChips(){
+    var wrap = document.getElementById("tipo-chips");
+    wrap.innerHTML = "";
+    Object.keys(TIPOS).forEach(function(key){
+      var count = state.quotes.filter(function(q){ return q.tipo === key; }).length;
+      var chip = document.createElement("button");
+      chip.className = "chip" + (state.activeTipos.has(key) ? " active" : "");
+      chip.dataset.tipo = key;
+      chip.innerHTML = '<span class="dot"></span>' + TIPOS[key].label + " (" + count + ")";
+      chip.addEventListener("click", function(){
+        if(state.activeTipos.has(key)) state.activeTipos.delete(key);
+        else state.activeTipos.add(key);
+        renderChips();
+        renderCaderno();
+      });
+      wrap.appendChild(chip);
+    });
+    renderTitulosDatalist();
+  }
+
+  function renderTitulosDatalist(){
+    var list = document.getElementById("titulos-usados");
+    if(!list) return;
+    var seen = {};
+    var titulos = [];
+    state.quotes.forEach(function(q){
+      if(q.titulo && !seen[q.titulo]){
+        seen[q.titulo] = true;
+        titulos.push(q.titulo);
+      }
+    });
+    list.innerHTML = titulos.map(function(t){ return '<option value="' + escapeHtml(t) + '">'; }).join("");
+  }
+
+  function matchesFilters(q){
+    if(state.activeTipos.size > 0 && !state.activeTipos.has(q.tipo)) return false;
+    if(state.searchDate && q.data_registro !== state.searchDate) return false;
+    if(state.searchText){
+      var t = state.searchText.toLowerCase();
+      var hay = [q.texto, q.autor, q.titulo, q.notas, q.como_encontrei].join(" ").toLowerCase();
+      if(hay.indexOf(t) === -1) return false;
+    }
+    return true;
+  }
+
+  function getFiltered(){
+    return state.quotes.filter(matchesFilters);
+  }
+
+  /* ---------- caderno view ---------- */
+  function renderCaderno(){
+    var container = document.getElementById("notebook-content");
+    var filtered = getFiltered();
+
+    document.getElementById("result-count").textContent =
+      filtered.length + (filtered.length === 1 ? " citação encontrada" : " citações encontradas");
+
+    if(state.quotes.length === 0){
+      container.innerHTML =
+        '<div class="empty-state">Seu caderno ainda está em branco.<br>Comece anotando a primeira citação.' +
+        '<br><button class="primary" id="empty-add-btn" style="margin-top:1.2rem;">Adicionar citação</button></div>';
+      var btn = document.getElementById("empty-add-btn");
+      if(btn) btn.addEventListener("click", function(){ switchView("nova"); });
+      return;
+    }
+
+    if(filtered.length === 0){
+      container.innerHTML = '<div class="empty-state">Nenhuma citação encontrada com esses filtros.</div>';
+      return;
+    }
+
+    function getOrdem(q){ return (typeof q.ordem === "number") ? q.ordem : (q.created_at || 0); }
+
+    var groupStart = {};
+    filtered.forEach(function(q){
+      var key = q.data_registro + "||" + (q.titulo || "");
+      var o = getOrdem(q);
+      if(!(key in groupStart) || o < groupStart[key]) groupStart[key] = o;
+    });
+
+    var sorted = filtered.slice().sort(function(a,b){
+      var dateCmp = a.data_registro.localeCompare(b.data_registro);
+      if(state.order === "desc") dateCmp = -dateCmp;
+      if(dateCmp !== 0) return dateCmp;
+      var keyA = a.data_registro + "||" + (a.titulo || "");
+      var keyB = b.data_registro + "||" + (b.titulo || "");
+      if(keyA !== keyB) return groupStart[keyA] - groupStart[keyB];
+      return getOrdem(a) - getOrdem(b);
+    });
+
+    // work out each item's position within its own group, to know when to show reorder arrows
+    var groupCounts = {};
+    sorted.forEach(function(q){
+      var key = q.data_registro + "||" + (q.titulo || "");
+      groupCounts[key] = (groupCounts[key] || 0) + 1;
+    });
+
+    var html = "";
+    var lastKey = null;
+    var posInGroup = {};
+    sorted.forEach(function(q){
+      var key = q.data_registro + "||" + (q.titulo || "");
+      if(key !== lastKey){
+        if(lastKey !== null) html += "</div>";
+        html += '<div class="entry-group"><div class="entry-header"><span class="data">' +
+          escapeHtml(formatDate(q.data_registro)) + '</span>' +
+          (q.titulo ? '<span class="titulo">' + escapeHtml(q.titulo) + '</span>' : '') +
+          '</div>';
+        lastKey = key;
+        posInGroup[key] = 0;
+      }
+      var idx = posInGroup[key]++;
+      var groupSize = groupCounts[key];
+      var showArrows = groupSize > 1;
+      var arrows = "";
+      if(showArrows){
+        arrows = '<span class="reorder-arrows">' +
+          '<button type="button" class="reorder-btn" data-id="' + q.id + '" data-dir="up" ' + (idx === 0 ? "disabled" : "") + ' title="Mover para cima">▲</button>' +
+          '<button type="button" class="reorder-btn" data-id="' + q.id + '" data-dir="down" ' + (idx === groupSize - 1 ? "disabled" : "") + ' title="Mover para baixo">▼</button>' +
+          '</span>';
+      }
+      html += '<div class="quote-block' + (showArrows ? " has-arrows" : "") + '" data-id="' + q.id + '">' +
+        arrows +
+        '<p class="texto tipo-' + q.tipo + '">' + escapeHtml(q.texto) + '</p>' +
+        (q.autor ? '<p class="autor">' + escapeHtml(q.autor) + '</p>' : '') +
+        '</div>';
+    });
+    if(lastKey !== null) html += "</div>";
+
+    container.innerHTML = html;
+
+    container.querySelectorAll(".quote-block").forEach(function(el){
+      el.addEventListener("click", function(e){
+        if(e.target.closest(".reorder-btn")) return;
+        openModal(el.dataset.id);
+      });
+    });
+
+    container.querySelectorAll(".reorder-btn").forEach(function(btn){
+      btn.addEventListener("click", function(e){
+        e.stopPropagation();
+        moveQuoteInGroup(btn.dataset.id, btn.dataset.dir);
+      });
+    });
+  }
+
+  async function moveQuoteInGroup(id, dir){
+    var q = state.quotes.find(function(x){ return x.id === id; });
+    if(!q) return;
+    var key = q.data_registro + "||" + (q.titulo || "");
+    function ordemOf(x){ return (typeof x.ordem === "number") ? x.ordem : (x.created_at || 0); }
+    var groupItems = state.quotes.filter(function(x){ return (x.data_registro + "||" + (x.titulo || "")) === key; });
+    groupItems.sort(function(a,b){ return ordemOf(a) - ordemOf(b); });
+    var idx = groupItems.findIndex(function(x){ return x.id === id; });
+    var swapIdx = dir === "up" ? idx - 1 : idx + 1;
+    if(swapIdx < 0 || swapIdx >= groupItems.length) return;
+    var other = groupItems[swapIdx];
+    var oa = ordemOf(q), ob = ordemOf(other);
+    q.ordem = ob;
+    other.ordem = oa;
+    if(q.ordem === other.ordem) other.ordem = oa + (dir === "up" ? -1 : 1);
+    await saveQuotes();
+    renderCaderno();
+  }
+
+  /* ---------- sortear view ---------- */
+  function renderSortear(pickNew){
+    var card = document.getElementById("sortear-card");
+    var meta = document.getElementById("sortear-meta");
+    var pool = getFiltered();
+
+    if(pool.length === 0){
+      card.innerHTML = '<p class="sortear-placeholder">Nenhuma citação disponível com os filtros atuais do caderno.</p>';
+      meta.textContent = "";
+      return;
+    }
+
+    if(!pickNew){
+      card.innerHTML = '<p class="sortear-placeholder">Clique em "sortear" para tirar uma citação ao acaso do caderno.</p>';
+      meta.textContent = pool.length + (pool.length === 1 ? " citação disponível" : " citações disponíveis") + " para o sorteio.";
+      return;
+    }
+
+    var candidates = pool;
+    if(pool.length > 1 && state.lastSortearId){
+      candidates = pool.filter(function(q){ return q.id !== state.lastSortearId; });
+      if(candidates.length === 0) candidates = pool;
+    }
+    var q = candidates[Math.floor(Math.random() * candidates.length)];
+    state.lastSortearId = q.id;
+
+    card.innerHTML =
+      '<div class="entry-header"><span class="data">' + escapeHtml(formatDate(q.data_registro)) + '</span>' +
+      (q.titulo ? '<span class="titulo">' + escapeHtml(q.titulo) + '</span>' : '') + '</div>' +
+      '<p class="texto tipo-' + q.tipo + '">' + escapeHtml(q.texto) + '</p>' +
+      (q.autor ? '<p class="autor">' + escapeHtml(q.autor) + '</p>' : '');
+
+    meta.textContent = TIPOS[q.tipo].label + " · sorteando entre " + pool.length + (pool.length === 1 ? " citação" : " citações");
+  }
+
+  /* ---------- modal ---------- */
+  function openModal(id){
+    var q = state.quotes.find(function(x){ return x.id === id; });
+    if(!q) return;
+    state.editingId = id;
+    document.getElementById("modal-header").textContent = formatDate(q.data_registro) + (q.titulo ? " — " + q.titulo : "");
+    document.getElementById("modal-body").textContent = q.texto;
+    document.getElementById("modal-body").className = "";
+    document.getElementById("modal-body").style.color = "var(--c-" + q.tipo + ")";
+    document.getElementById("modal-author").textContent = q.autor ? "— " + q.autor : "";
+    var metaParts = [];
+    metaParts.push(TIPOS[q.tipo].label);
+    if(q.como_encontrei) metaParts.push("Como encontrei: " + q.como_encontrei);
+    if(q.notas) metaParts.push("Notas: " + q.notas);
+    document.getElementById("modal-meta").innerHTML = metaParts.map(escapeHtml).join("<br>");
+    document.getElementById("modal-overlay").classList.add("open");
+  }
+
+  function closeModal(){
+    document.getElementById("modal-overlay").classList.remove("open");
+    state.editingId = null;
+  }
+
+  async function deleteQuote(id){
+    if(!confirm("Excluir esta citação do caderno? Essa ação não pode ser desfeita.")) return;
+    state.quotes = state.quotes.filter(function(q){ return q.id !== id; });
+    await saveQuotes();
+    renderChips();
+    renderCaderno();
+    closeModal();
+  }
+
+  function loadIntoForm(q){
+    document.getElementById("f-texto").value = q.texto || "";
+    document.getElementById("f-autor").value = q.autor || "";
+    document.getElementById("f-data").value = q.data_registro || todayStr();
+    document.getElementById("f-titulo").value = q.titulo || "";
+    document.getElementById("f-como").value = q.como_encontrei || "";
+    document.getElementById("f-notas").value = q.notas || "";
+    setTipoSelection(q.tipo);
+    document.getElementById("form-submit").textContent = "Salvar alterações";
+    document.getElementById("form-cancel").style.display = "inline-block";
+    state.editingId = q.id;
+  }
+
+  function findTituloForData(dataStr){
+    var candidates = state.quotes.filter(function(q){ return q.data_registro === dataStr && q.titulo; });
+    if(candidates.length === 0) return "";
+    candidates.sort(function(a,b){ return (b.created_at || 0) - (a.created_at || 0); });
+    return candidates[0].titulo;
+  }
+
+  function resetForm(){
+    document.getElementById("quote-form").reset();
+    document.getElementById("f-data").value = todayStr();
+    document.getElementById("f-titulo").value = findTituloForData(todayStr());
+    setTipoSelection(null);
+    document.getElementById("form-submit").textContent = "Guardar citação";
+    document.getElementById("form-cancel").style.display = "none";
+    state.editingId = null;
+  }
+
+  function setTipoSelection(tipo){
+    document.querySelectorAll(".tipo-option").forEach(function(opt){
+      var isSel = opt.dataset.tipo === tipo;
+      opt.classList.toggle("selected", isSel);
+      opt.querySelector("input").checked = isSel;
+    });
+  }
+
+  /* ---------- views ---------- */
+  function switchView(view){
+    document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("active"); });
+    document.getElementById("view-" + view).classList.add("active");
+    document.querySelectorAll("nav.tabs button").forEach(function(b){
+      b.classList.toggle("active", b.dataset.view === view);
+    });
+    if(view === "sortear") renderSortear(false);
+    if(view === "nova" && state.editingId === null) resetForm();
+  }
+
+  /* ---------- init ---------- */
+  async function init(){
+    state.quotes = await loadQuotes();
+    document.getElementById("f-data").value = todayStr();
+    document.getElementById("f-titulo").value = findTituloForData(todayStr());
+    renderChips();
+    renderCaderno();
+
+    document.getElementById("f-data").addEventListener("change", function(){
+      if(state.editingId === null){
+        document.getElementById("f-titulo").value = findTituloForData(this.value);
+      }
+    });
+
+    document.querySelectorAll("nav.tabs button").forEach(function(b){
+      b.addEventListener("click", function(){ switchView(b.dataset.view); });
+    });
+
+    document.getElementById("search-input").addEventListener("input", function(e){
+      state.searchText = e.target.value.trim();
+      renderCaderno();
+    });
+
+    document.getElementById("search-date").addEventListener("input", function(e){
+      state.searchDate = e.target.value;
+      renderCaderno();
+    });
+
+    document.getElementById("toggle-order").addEventListener("click", function(){
+      state.order = state.order === "asc" ? "desc" : "asc";
+      this.textContent = state.order === "asc" ? "ordem: mais antigas primeiro" : "ordem: mais recentes primeiro";
+      renderCaderno();
+    });
+
+    document.getElementById("btn-sortear").addEventListener("click", function(){
+      renderSortear(true);
+    });
+
+    document.getElementById("btn-export").addEventListener("click", exportQuotes);
+
+    document.getElementById("btn-import-trigger").addEventListener("click", function(){
+      document.getElementById("input-import").click();
+    });
+
+    document.getElementById("input-import").addEventListener("change", function(e){
+      var file = e.target.files && e.target.files[0];
+      if(file) importQuotes(file);
+      e.target.value = "";
+    });
+
+    document.querySelectorAll(".tipo-option").forEach(function(opt){
+      opt.addEventListener("click", function(){
+        setTipoSelection(opt.dataset.tipo);
+      });
+    });
+
+    document.getElementById("form-cancel").addEventListener("click", function(){
+      resetForm();
+    });
+
+    document.getElementById("quote-form").addEventListener("submit", async function(e){
+      e.preventDefault();
+      var texto = document.getElementById("f-texto").value.trim();
+      var data = document.getElementById("f-data").value;
+      var tipoInput = document.querySelector('.tipo-option.selected');
+      if(!texto){ alert("Escreva o texto da citação."); return; }
+      if(!data){ alert("Escolha a data de registro."); return; }
+      if(!tipoInput){ alert("Escolha o tipo de fonte."); return; }
+      var tipo = tipoInput.dataset.tipo;
+
+      var payload = {
+        texto: texto,
+        autor: document.getElementById("f-autor").value.trim(),
+        data_registro: data,
+        titulo: document.getElementById("f-titulo").value.trim(),
+        tipo: tipo,
+        como_encontrei: document.getElementById("f-como").value.trim(),
+        notas: document.getElementById("f-notas").value.trim()
+      };
+
+      if(state.editingId){
+        var idx = state.quotes.findIndex(function(q){ return q.id === state.editingId; });
+        if(idx > -1) state.quotes[idx] = Object.assign({}, state.quotes[idx], payload);
+      } else {
+        payload.id = uid();
+        payload.created_at = Date.now();
+        payload.ordem = payload.created_at;
+        state.quotes.push(payload);
+      }
+
+      await saveQuotes();
+      renderChips();
+      renderCaderno();
+      resetForm();
+      switchView("caderno");
+    });
+
+    document.getElementById("modal-close").addEventListener("click", closeModal);
+    document.getElementById("modal-overlay").addEventListener("click", function(e){
+      if(e.target === this) closeModal();
+    });
+    document.getElementById("modal-delete").addEventListener("click", function(){
+      if(state.editingId) deleteQuote(state.editingId);
+    });
+    document.getElementById("modal-edit").addEventListener("click", function(){
+      var q = state.quotes.find(function(x){ return x.id === state.editingId; });
+      if(!q) return;
+      closeModal();
+      loadIntoForm(q);
+      switchView("nova");
+    });
+
+    state.loaded = true;
+  }
+
+  init();
+})();
+</script>
+
+</body>
+</html>
